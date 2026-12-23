@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+@theme {
+  --font-sans: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --color-orange: #ff6a00; /* fills, always with black text on top */
+  --color-rust: #b84300; /* orange text on white */
+  --color-tint: #fff1e6;
+  --color-line: #dcdcdc;
+  --color-soft: #4a4a4a;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 4rem;
+  }
+  body {
+    @apply overflow-x-clip bg-white font-sans text-black antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-stretch: 112%;
+    @apply font-semibold tracking-tight text-balance;
+  }
+  button {
+    @apply cursor-pointer;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@utility shell {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+}
+
+@utility display {
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  @apply leading-none tracking-[-0.035em];
+}
+
+@utility btn {
+  @apply inline-flex items-center gap-2.5 px-5 py-3 font-medium;
+}
